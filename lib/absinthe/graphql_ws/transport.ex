@@ -171,7 +171,9 @@ defmodule Absinthe.GraphqlWS.Transport do
         Phoenix.PubSub.unsubscribe(socket.pubsub, topic)
         Absinthe.Subscription.unsubscribe(socket.endpoint, topic)
 
-        {:ok, %{socket | subscriptions: Map.delete(socket.subscriptions, id)}}
+        # The map is keyed by topic (see run_doc/5): deleting by id removed
+        # nothing, so every subscription a socket ever made stayed in it.
+        {:ok, %{socket | subscriptions: Map.delete(socket.subscriptions, topic)}}
 
       _ ->
         {:ok, socket}
